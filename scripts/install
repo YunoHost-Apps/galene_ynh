@@ -43,7 +43,6 @@ mediapipe_target="$install_dir/live/static/third-party/tasks-vision"
 mkdir -p "$mediapipe_target"
 cp -a "$mediapipe_dir/." "$mediapipe_target/"
 mkdir -p "$mediapipe_target/models"
-#ynh_hide_warnings wget -O "$mediapipe_target/models/selfie_segmenter.tflite" https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite
 ynh_setup_source --dest_dir="$mediapipe_target/models" --source_id="selfie_segmenter"
 ynh_safe_rm "$mediapipe_dir"
 
