@@ -48,8 +48,8 @@ mediapipe_dir="$install_dir/mediapipe"
 mediapipe_target="$install_dir/live/static/third-party/tasks-vision"
 mkdir -p "$mediapipe_dir" "$install_dir/live/static/third-party"
 pushd "$mediapipe_dir"
-	ynh_hide_warnings wget -O tasks-vision-0.10.21.tgz https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.21.tgz
-	tar xzf tasks-vision-0.10.21.tgz
+	ynh_hide_warnings wget -O tasks-vision-1.4.0.tgz https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.4.0.tgz
+	tar xzf tasks-vision-1.4.0.tgz
 	chmod -R u+rwX package
 	rm -rf "$mediapipe_target"
 	mv package "$mediapipe_target"
