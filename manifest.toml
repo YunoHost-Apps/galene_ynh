@@ -87,6 +87,10 @@ ram.runtime = "50M"
     autoupdate.upstream = "https://github.com/jech/galene-file-transfer"
     autoupdate.strategy = "latest_github_commit"
 
+    [resources.sources.mediapipe]
+    url = "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.4.0.tgz"
+    sha256 = "90c7f13f997d961821da79409f9bfa4c943641e5786d2142da26970a74adfae1"
+    
     [resources.system_user]
 
     [resources.install_dir]

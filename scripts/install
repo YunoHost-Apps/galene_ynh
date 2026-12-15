@@ -29,6 +29,7 @@ ynh_script_progression "Setting up source files..."
 ynh_setup_source --dest_dir="$install_dir/build"
 ynh_setup_source --dest_dir="$install_dir/file" --source_id="file-transfer"
 ynh_setup_source --dest_dir="$install_dir/build_ldap" --source_id="ldap"
+ynh_setup_source --dest_dir="$install_dir/mediapipe" --source_id="mediapipe"
 
 mkdir -p "$install_dir/live/data"
 mkdir -p "$install_dir/live_ldap/data"
@@ -39,16 +40,10 @@ ynh_replace --match="<div class=\"galene-header\">Galène</div>" --replace="<div
 # Install MediaPipe library for background blur
 mediapipe_dir="$install_dir/mediapipe"
 mediapipe_target="$install_dir/live/static/third-party/tasks-vision"
-mkdir -p "$mediapipe_dir" "$install_dir/live/static/third-party"
-pushd "$mediapipe_dir"
-	ynh_hide_warnings wget -O tasks-vision-1.4.0.tgz https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.4.0.tgz
-	tar xzf tasks-vision-1.4.0.tgz
-	chmod -R u+rwX package
-	rm -rf "$mediapipe_target"
-	mv package "$mediapipe_target"
-	mkdir -p "$mediapipe_target/models"
-	ynh_hide_warnings wget -O "$mediapipe_target/models/selfie_segmenter.tflite" https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite
-popd
+mkdir -p "$mediapipe_target"
+cp -a "$mediapipe_dir/." "$mediapipe_target/"
+mkdir -p "$mediapipe_target/models"
+wget -O "$mediapipe_target/models/selfie_segmenter.tflite" https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite
 ynh_safe_rm "$mediapipe_dir"
 
 chmod -R o-rwx "$install_dir"
