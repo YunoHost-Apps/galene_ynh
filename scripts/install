@@ -86,7 +86,7 @@ chmod +x "$install_dir/galenectl"
 chmod +x "$install_dir/galene-file-transfer"
 
 #=================================================
-# ADD A CONFIGURATION
+# APP INITIAL CONFIGURATION
 #=================================================
 ynh_script_progression "Adding $app's configuration files..."
 
