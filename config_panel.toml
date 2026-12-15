@@ -3,7 +3,6 @@ version = "1.0"
 [main]
 name.en = "Galène configuration"
 name.fr = "Configuration de Galène"
-services = ["galene"]
 
     [main.background_blur]
     name.en = "Background blur configuration"
@@ -14,4 +13,4 @@ services = ["galene"]
         ask.fr = "Activer le flou d'arrière-plan"
         type = "boolean"
         help.en = "Galene’s client uses Google’s MediaPipe library to implement background blur."
-        help.fr = "Le client de Galene utilise la bibliothèque MediaPipe de Google pour mettre en œuvre le flou d'arrière-plan."
+        help.fr = "Le client de Galène utilise la bibliothèque MediaPipe de Google pour mettre en œuvre le flou d'arrière-plan."
