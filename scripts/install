@@ -29,7 +29,6 @@ ynh_script_progression "Setting up source files..."
 ynh_setup_source --dest_dir="$install_dir/build"
 ynh_setup_source --dest_dir="$install_dir/file" --source_id="file-transfer"
 ynh_setup_source --dest_dir="$install_dir/build_ldap" --source_id="ldap"
-ynh_setup_source --dest_dir="$install_dir/mediapipe" --source_id="mediapipe"
 
 mkdir -p "$install_dir/live/data"
 mkdir -p "$install_dir/live_ldap/data"
