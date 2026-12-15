@@ -90,7 +90,11 @@ ram.runtime = "50M"
     [resources.sources.mediapipe]
     url = "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.4.0.tgz"
     sha256 = "90c7f13f997d961821da79409f9bfa4c943641e5786d2142da26970a74adfae1"
-    
+
+    [resources.sources.selfie_segmenter]
+    url = "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite"
+    sha256 = "191ac9529ae506ee0beefa6b2c945a172dab9d07d1e802a290a4e4038226658b"
+
     [resources.system_user]
 
     [resources.install_dir]
