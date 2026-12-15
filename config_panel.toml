@@ -4,11 +4,11 @@ version = "1.0"
 name.en = "Galène configuration"
 name.fr = "Configuration de Galène"
 
-    [main.background_blur]
+    [main.background]
     name.en = "Background blur configuration"
     name.fr = "Paramètres de flou d'arrière-plan"
 
-        [main.background_blur.enable_background_blur]
+        [main.background.enable_background_blur]
         ask.en = "Enable Background Blur"
         ask.fr = "Activer le flou d'arrière-plan"
         type = "boolean"

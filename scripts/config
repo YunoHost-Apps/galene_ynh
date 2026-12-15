@@ -21,6 +21,7 @@ set__enable_background_blur() {
 
         chmod -R o-rwx "$install_dir"
         chown -R $app:$app "$install_dir"
+        
         ynh_print_info "Background blur enable"
 
     ynh_app_setting_set --key=enable_background_blur --value="$enable_background_blur"
