@@ -1,0 +1,30 @@
+#!/bin/bash
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+set__enable_background_blur() {
+    if [ $enable_background_blur -eq 0 ]; then
+        mediapipe_target="$install_dir/live/static/third-party/tasks-vision"
+        ynh_safe_rm "$mediapipe_target"
+        ynh_print_info "Background blur disabled"
+
+    elif [ $enable_background_blur -eq 1 ]; then
+        # Install MediaPipe library for background blur
+        mediapipe_dir="$install_dir/mediapipe"
+        mediapipe_target="$install_dir/live/static/third-party/tasks-vision"
+        mkdir -p "$mediapipe_target"
+        cp -a "$mediapipe_dir/." "$mediapipe_target/"
+        mkdir -p "$mediapipe_target/models"
+        ynh_setup_source --dest_dir="$mediapipe_target/models" --source_id="selfie_segmenter"
+        ynh_safe_rm "$mediapipe_dir"
+
+        chmod -R o-rwx "$install_dir"
+        chown -R $app:$app "$install_dir"
+        ynh_print_info "Background blur enable"
+
+    ynh_app_setting_set --key=enable_background_blur --value="$enable_background_blur"
+}
+
+
+ynh_app_config_run $1

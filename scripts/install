@@ -10,7 +10,7 @@ source /usr/share/yunohost/helpers
 # INITIALIZE AND STORE SETTINGS
 #=================================================
 
-ynh_app_setting_set --key=password --value="$password"
+ynh_app_setting_set_default --key=enable_background_blur --value=0
 
 #=================================================
 # FIND AND OPEN A PORT

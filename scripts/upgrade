@@ -6,6 +6,8 @@
 
 source /usr/share/yunohost/helpers
 
+ynh_app_setting_set_default --key=enable_background_blur --value=0
+
 #=================================================
 # STOP SYSTEMD SERVICE
 #=================================================
