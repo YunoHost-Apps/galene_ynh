@@ -33,15 +33,6 @@ ynh_safe_rm "$install_dir/live/static/"
 cp -r "$install_dir/build/static/" "$install_dir/live/"
 ynh_replace --match="<div class=\"galene-header\">Galène</div>" --replace="<div class=\"galene-header\" onclick=\"location.href=window.location.origin\" style=\"cursor:pointer\">Galène</div>" --file="$install_dir/live/static/galene.html"
 
-# Install MediaPipe library for background blur
-mediapipe_dir="$install_dir/mediapipe"
-mediapipe_target="$install_dir/live/static/third-party/tasks-vision"
-mkdir -p "$mediapipe_target"
-cp -a "$mediapipe_dir/." "$mediapipe_target/"
-mkdir -p "$mediapipe_target/models"
-ynh_setup_source --dest_dir="$mediapipe_target/models" --source_id="selfie_segmenter"
-ynh_safe_rm "$mediapipe_dir"
-
 chmod -R o-rwx "$install_dir"
 chown -R $app:$app "$install_dir"
 
