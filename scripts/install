@@ -55,9 +55,6 @@ chown -R $app:$app "$install_dir"
 #=================================================
 ynh_script_progression "Building $app..."
 
-password_hash=$(HOME=$install_dir $install_dir/galenectl hash-password -password "$password")
-ynh_app_setting_set --key=password_hash --value="$password_hash"
-
 pushd $install_dir/build/galenectl/
 	ynh_hide_warnings ynh_exec_as_app CGO_ENABLED=0 go build -o $install_dir/
 popd
@@ -88,6 +85,9 @@ chmod +x "$install_dir/galene-file-transfer"
 # APP INITIAL CONFIGURATION
 #=================================================
 ynh_script_progression "Adding $app's configuration files..."
+
+password_hash=$(HOME=$install_dir $install_dir/galenectl hash-password -password "$password")
+ynh_app_setting_set --key=password_hash --value="$password_hash"
 
 # Configure Galène
 ynh_config_add --template="config.json" --destination="$data_dir/data/config.json"
