@@ -7,12 +7,6 @@
 source /usr/share/yunohost/helpers
 
 #=================================================
-# INITIALIZE AND STORE SETTINGS
-#=================================================
-
-ynh_app_setting_set --key=password --value="$password"
-
-#=================================================
 # FIND AND OPEN A PORT
 #=================================================
 ynh_script_progression "Configuring firewall..."
