@@ -10,9 +10,6 @@ source /usr/share/yunohost/helpers
 # INITIALIZE AND STORE SETTINGS
 #=================================================
 
-password_hash=$(HOME=$install_dir $install_dir/galenectl hash-password -password "$password")
-ynh_app_setting_set --key=password_hash --value="$password_hash"
-
 key=$(jose jwk gen -i '{"kty":"oct","alg":"HS256"}')
 ynh_app_setting_set --key=key --value="$key"
 
@@ -57,6 +54,9 @@ chown -R $app:$app "$install_dir"
 # BUILD APP
 #=================================================
 ynh_script_progression "Building $app..."
+
+password_hash=$(HOME=$install_dir $install_dir/galenectl hash-password -password "$password")
+ynh_app_setting_set --key=password_hash --value="$password_hash"
 
 pushd $install_dir/build/galenectl/
 	ynh_hide_warnings ynh_exec_as_app CGO_ENABLED=0 go build -o $install_dir/
