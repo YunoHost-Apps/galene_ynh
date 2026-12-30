@@ -13,6 +13,9 @@ source /usr/share/yunohost/helpers
 password_hash=$(HOME=$install_dir $install_dir/galenectl hash-password -password "$password")
 ynh_app_setting_set --key=password_hash --value="$password_hash"
 
+key=$(jose jwk gen -i '{"kty":"oct","alg":"HS256"}')
+ynh_app_setting_set --key=key --value="$key"
+
 #=================================================
 # FIND AND OPEN A PORT
 #=================================================
@@ -87,15 +90,13 @@ chmod +x "$install_dir/galene-file-transfer"
 ynh_script_progression "Adding $app's configuration files..."
 
 # Configure Galène
-ynh_config_add --template="config.json" --destination="$install_dir/live/data/config.json"
+ynh_config_add --template="config.json" --destination="$data_dir/data/config.json"
 
 # Configure galenectl
-ynh_config_add --template="galenectl.json" --destination="$install_dir/live/data/galenectl.json"
+ynh_config_add --template="galenectl.json" --destination="$data_dir/data/galenectl.json"
 
 # Configure Galène LDAP
-key=$(jose jwk gen -i '{"kty":"oct","alg":"HS256"}')
-ynh_app_setting_set --key=key --value="$key"
-ynh_config_add --template="galene-ldap.json" --destination="$install_dir/live_ldap/data/galene-ldap.json"
+ynh_config_add --template="galene-ldap.json" --destination="$data_dir/data/galene-ldap.json"
 
 # Create a group name config
 ynh_config_add --template="groupname.json" --destination="$data_dir/groups/$group_name.json"
