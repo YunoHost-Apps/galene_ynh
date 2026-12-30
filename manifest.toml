@@ -88,8 +88,8 @@ ram.runtime = "50M"
     autoupdate.strategy = "latest_github_commit"
 
     [resources.sources.mediapipe]
-    url = "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.4.0.tgz"
-    sha256 = "90c7f13f997d961821da79409f9bfa4c943641e5786d2142da26970a74adfae1"
+    url = "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-1.5.0.tgz"
+    sha256 = "a7c5ae711487d0d68b30d8d725d8fd468f89b3573a80d37d22879cab57db1350"
 
     [resources.sources.selfie_segmenter]
     in_subdir = false
