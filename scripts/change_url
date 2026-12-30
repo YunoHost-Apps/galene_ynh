@@ -28,7 +28,10 @@ ynh_config_change_url_nginx
 ynh_script_progression "Updating configuration..."
 
 # Configure Galène
-ynh_config_add --template="config.json" --destination="$install_dir/live/data/config.json"
+ynh_config_add --template="config.json" --destination="$data_dir/data/config.json"
+
+# Configure galenectl
+ynh_config_add --template="galenectl.json" --destination="$data_dir/data/galenectl.json"
 
 # Configure galenectl
 ynh_config_add --template="galenectl.json" --destination="$install_dir/live/data/galenectl.json"

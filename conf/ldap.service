@@ -8,7 +8,7 @@ Type=simple
 User=__APP__
 Group=__APP__
 WorkingDirectory=__INSTALL_DIR__/live_ldap/
-ExecStart=__INSTALL_DIR__/live_ldap/galene-ldap -data __INSTALL_DIR__/live_ldap/data/
+ExecStart=__INSTALL_DIR__/live_ldap/galene-ldap -data __DATA_DIR__/data/
 LimitNOFILE=65536
 
 # Sandboxing options to harden security
