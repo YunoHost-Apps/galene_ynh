@@ -30,6 +30,9 @@ ynh_script_progression "Updating configuration..."
 # Configure Galène
 ynh_config_add --template="config.json" --destination="$install_dir/live/data/config.json"
 
+# Configure galenectl
+ynh_config_add --template="galenectl.json" --destination="$install_dir/live/data/galenectl.json"
+
 # Create a group name authenticated on LDAP
 ynh_config_add --template="groupname-ldap.json" --destination="$data_dir/groups/YunoHost_Users.json"
 
