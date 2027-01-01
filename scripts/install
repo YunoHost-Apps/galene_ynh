@@ -10,9 +10,6 @@ source /usr/share/yunohost/helpers
 # INITIALIZE AND STORE SETTINGS
 #=================================================
 
-password_hash=$(HOME=$install_dir $install_dir/galenectl hash-password -password "$password")
-ynh_app_setting_set --key=password_hash --value="$password_hash"
-
 key=$(jose jwk gen -i '{"kty":"oct","alg":"HS256"}')
 ynh_app_setting_set --key=key --value="$key"
 
@@ -88,6 +85,9 @@ chmod +x "$install_dir/galene-file-transfer"
 # APP INITIAL CONFIGURATION
 #=================================================
 ynh_script_progression "Adding $app's configuration files..."
+
+password_hash=$(HOME=$install_dir $install_dir/galenectl hash-password -password "$password")
+ynh_app_setting_set --key=password_hash --value="$password_hash"
 
 # Configure Galène
 ynh_config_add --template="config.json" --destination="$data_dir/data/config.json"
